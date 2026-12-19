@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest run",
-    "cli": "tsx scripts/cli.ts"
+   "cli": "node --env-file=.env.local --import tsx scripts/cli.ts"
   },
   "dependencies": {
     "next": "^16.0.0",
