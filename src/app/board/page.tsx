@@ -16,7 +16,8 @@ export default async function BoardPage() {
   const tasks = await getCachedTasks();
   const taskCount = tasks.length;
   const completedCount = tasks.filter((task) => task.status === "done").length;
-const openCount = {openCount} - completedCount;
+  const openCount = taskCount - completedCount;
+
   return (
     <main className="app-shell">
       <header className="topbar">
@@ -37,7 +38,7 @@ const openCount = {openCount} - completedCount;
           <p className="intro-copy">A clear view of what needs doing and what comes next.</p>
         </div>
         <div className="board-stats" aria-label="Board overview">
-          <div className="stat-chip"><span className="stat-number">{taskCount}</span><span>open tasks</span></div>
+          <div className="stat-chip"><span className="stat-number">{openCount}</span><span>open tasks</span></div>
           <span className="stat-divider" />
           <div className="stat-chip"><span className="stat-number stat-complete">{completedCount}</span><span>completed</span></div>
         </div>
